@@ -1,85 +1,34 @@
 class Product {
-  final int? id;
+  final int id;
   final String title;
-  final double price;
   final String description;
+  final double price;
+  final String thumbnail;
+  final String brand;
   final String category;
-  final String image;
-  final Rating? rating;
+  final double rating;
 
   Product({
-    this.id,
+    required this.id,
     required this.title,
-    required this.price,
     required this.description,
+    required this.price,
+    required this.thumbnail,
+    required this.brand,
     required this.category,
-    required this.image,
-    this.rating,
+    required this.rating,
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
-      id: json['id'],
-      title: json['title'] ?? '',
+      id: json['id'] ?? 0,
+      title: json['title'] ?? 'Sem título',
+      description: json['description'] ?? 'Sem descrição',
       price: (json['price'] ?? 0).toDouble(),
-      description: json['description'] ?? '',
-      category: json['category'] ?? '',
-      image: json['image'] ?? '',
-      rating: json['rating'] != null ? Rating.fromJson(json['rating']) : null,
+      thumbnail: json['thumbnail'] ?? '',
+      brand: json['brand'] ?? 'Marca desconhecida',
+      category: json['category'] ?? 'Sem categoria',
+      rating: (json['rating'] ?? 0).toDouble(),
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'title': title,
-      'price': price,
-      'description': description,
-      'category': category,
-      'image': image,
-    };
-  }
-
-  Product copyWith({
-    int? id,
-    String? title,
-    double? price,
-    String? description,
-    String? category,
-    String? image,
-    Rating? rating,
-  }) {
-    return Product(
-      id: id ?? this.id,
-      title: title ?? this.title,
-      price: price ?? this.price,
-      description: description ?? this.description,
-      category: category ?? this.category,
-      image: image ?? this.image,
-      rating: rating ?? this.rating,
-    );
-  }
-}
-
-class Rating {
-  final double rate;
-  final int count;
-
-  Rating({
-    required this.rate,
-    required this.count,
-  });
-
-  factory Rating.fromJson(Map<String, dynamic> json) {
-    return Rating(
-      rate: (json['rate'] ?? 0).toDouble(),
-      count: json['count'] ?? 0,
-    );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'rate': rate,
-      'count': count,
-    };
   }
 }
